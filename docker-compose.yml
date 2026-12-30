@@ -1,0 +1,40 @@
+name: app-self-hosted-2-local-sqlite
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_APP_NAME: ${VITE_APP_NAME:-App Self-Hosted SQLite}
+        VITE_APP_URL: ${VITE_APP_URL:-http://localhost}
+        VITE_CF_BEACON_TOKEN: ${VITE_CF_BEACON_TOKEN:-}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-http://localhost}
+      DEMOS_DOMAIN: ${DEMOS_DOMAIN:-http://demos.localhost}
+      APP_CSP_UPGRADE: ${APP_CSP_UPGRADE:-}
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  caddy_data:
+  caddy_config:

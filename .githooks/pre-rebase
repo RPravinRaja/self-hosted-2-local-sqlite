@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+
+upstream="$1"
+branch="${2:-$(git symbolic-ref --short HEAD 2>/dev/null || true)}"
+target="${branch:-HEAD}"
+
+echo "[pre-rebase] Checking '$target'..."
+
+case "$branch" in
+  main|dev|refs/heads/main|refs/heads/dev)
+    echo "[pre-rebase] Blocked: Rebasing protected branch '$branch' is disabled to preserve shared history." >&2
+    exit 1
+    ;;
+esac
+
+if [ -n "$upstream" ]; then
+  for protected in main dev; do
+    remote_ref="refs/remotes/origin/$protected"
+    if git rev-parse -q --verify "$remote_ref" >/dev/null 2>&1; then
+      base="$(git merge-base "$target" "$remote_ref" 2>/dev/null || true)"
+      if [ -n "$base" ]; then
+        if [ "$upstream" = "--root" ] || ! git merge-base --is-ancestor "$base" "$upstream" 2>/dev/null; then
+          echo "[pre-rebase] Blocked: Commits on '$target' are already published to 'origin/$protected'." >&2
+          exit 1
+        fi
+      fi
+    fi
+  done
+fi
+
+echo "[pre-rebase] Rebase allowed."
+exit 0

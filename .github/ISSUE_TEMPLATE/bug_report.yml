@@ -1,0 +1,18 @@
+name: Bug Report
+description: Report an unexpected problem or regression.
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Provide a concise description of the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to reproduce the behavior.
+    validations:
+      required: true

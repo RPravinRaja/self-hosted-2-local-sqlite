@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "entry": [
+    "src/client/main.ts",
+    "src/client/shared/db/db.worker.ts",
+    "src/client/shared/db/schema.ts",
+    "src/client/shared/storage/crypto.worker.ts",
+    "scripts/*.ts",
+    "public/theme-boot.js"
+  ],
+  "ignoreDependencies": ["drizzle-kit"],
+  "project": ["src/**/*.{ts,js,svelte,css}", "scripts/**/*.ts", "tests/**/*.ts"]
+}

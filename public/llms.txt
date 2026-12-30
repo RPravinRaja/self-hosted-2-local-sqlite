@@ -1,0 +1,3 @@
+# App Self-Hosted SQLite
+
+> Local-first web application.

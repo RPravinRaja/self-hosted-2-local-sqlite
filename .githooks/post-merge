@@ -1,0 +1,36 @@
+#!/bin/sh
+set -e
+
+echo "[post-merge] Checking merged changes..."
+
+if ! git rev-parse -q --verify ORIG_HEAD >/dev/null 2>&1; then
+  echo "[post-merge] ORIG_HEAD not found — skipping."
+  exit 0
+fi
+
+changed_files="$(git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD)"
+
+# 1. Restore hook permissions FIRST before running commands that might fail
+if printf '%s\n' "$changed_files" | grep -q '^\.githooks/'; then
+  echo "[post-merge] .githooks/ changed — restoring executable permissions..."
+  chmod +x .githooks/* 2>/dev/null || true
+fi
+
+# 2. Install dependencies
+if printf '%s\n' "$changed_files" | grep -q '^bun\.lock$'; then
+  echo "[post-merge] bun.lock changed — running bun install --frozen-lockfile..."
+  bun install --frozen-lockfile
+fi
+
+# 3. Clear Vite cache
+if printf '%s\n' "$changed_files" | grep -Eq '^(vite\.config\.(ts|js|mts)|package\.json)$'; then
+  echo "[post-merge] Build config changed — clearing stale Vite cache..."
+  rm -rf node_modules/.vite
+fi
+
+# 4. Environment reminders
+if printf '%s\n' "$changed_files" | grep -q '^\.env\.example$'; then
+  echo "[post-merge] WARNING: .env.example changed — review and update your local .env file."
+fi
+
+echo "[post-merge] Done."

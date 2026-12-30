@@ -1,0 +1,6 @@
+/* TEAM */
+Role: Maintainer
+
+/* SITE */
+Standards: HTML5, CSS3
+Stack: Svelte 5, Tailwind CSS v4, Vite, SQLite WASM (OPFS), Docker, Caddy

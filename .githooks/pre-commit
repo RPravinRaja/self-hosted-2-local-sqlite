@@ -1,0 +1,44 @@
+#!/bin/sh
+set -e
+
+echo "[pre-commit] Checking staged files for secrets and large binaries (> 2 MB)..."
+max_bytes=2097152
+git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR | while IFS= read -r file; do
+  base="${file##*/}"
+  lower="$(printf '%s' "$base" | LC_ALL=C tr 'A-Z' 'a-z')"
+  case "$lower" in
+    .env.example|.env.sample|.env.template|.dev.vars.example|*.pub)
+      ;;
+    .env|.env.*|.dev.vars|.dev.vars.*|*.pem|*.key|*.p12|*.pfx|*.jks|*.keystore|*.ppk|id_rsa|id_rsa_*|id_ed25519|id_ed25519_*|id_ecdsa|id_ecdsa_*|id_dsa|id_dsa_*|.htpasswd|.netrc|secrets.json|secrets.yml|secrets.yaml|credentials.json|*service-account*.json)
+      echo "[pre-commit] Blocked: '$file' is a private/secret file. Add it to .gitignore instead." >&2
+      exit 1
+      ;;
+  esac
+
+  size="$(git cat-file -s ":$file" 2>/dev/null || echo 0)"
+  if [ "$size" -gt "$max_bytes" ]; then
+    echo "[pre-commit] Blocked: '$file' is larger than 2 MB ($size bytes)." >&2
+    exit 1
+  fi
+done
+
+if command -v gitleaks >/dev/null 2>&1; then
+  echo "[pre-commit] Scanning staged files for secrets (gitleaks)..."
+  gitleaks protect --staged --redact
+else
+  echo "[pre-commit] Skipping local secret scan (gitleaks not installed; CI will scan)."
+fi
+
+echo "[pre-commit] 1/4 Linting (Biome)..."
+bun run lint
+
+echo "[pre-commit] 2/4 Type-checking (svelte-check)..."
+bun run check
+
+echo "[pre-commit] 3/4 Running unit tests (Vitest)..."
+bun run test
+
+echo "[pre-commit] 4/4 Verifying production build (Vite)..."
+bun run build
+
+echo "[pre-commit] All checks passed."

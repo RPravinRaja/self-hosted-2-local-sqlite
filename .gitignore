@@ -1,0 +1,143 @@
+# ==============================================================================
+# Operating Systems & Filesystem Metadata
+# ==============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+.Trash-*
+.fuse_hidden*
+.nfs*
+
+# ==============================================================================
+# Editors & IDEs (keep shared VS Code workspace templates; ignore personal state)
+# ==============================================================================
+**/.vscode/*
+!**/.vscode/settings.json
+!**/.vscode/tasks.json
+!**/.vscode/launch.json
+!**/.vscode/extensions.json
+!**/.vscode/*.code-snippets
+
+.idea/
+*.iml
+*.iws
+*.ipr
+.fleet/
+.history/
+.zed/settings.local.json
+*.swp
+*.swo
+*.swn
+*~
+
+# ==============================================================================
+# Secrets, Keys & Local Environment Overrides (mirrors .githooks/pre-commit)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+id_rsa
+id_rsa_*
+id_ed25519
+id_ed25519_*
+id_ecdsa
+id_ecdsa_*
+id_dsa
+id_dsa_*
+!*.pub
+.htpasswd
+.netrc
+secrets.json
+secrets.yml
+secrets.yaml
+credentials.json
+*service-account*.json
+
+# ==============================================================================
+# Web / JS / TS / Bun / Svelte 5 / Vite PWA
+# ==============================================================================
+node_modules/
+dist/
+dist-ssr/
+build/
+out/
+.cache/
+.vite/
+.vitest/
+vite.config.*.timestamp-*
+.svelte-kit/
+.output/
+.npm/
+.pnpm-store/
+.pnp
+.pnp.*
+.eslintcache
+.stylelintcache
+.prettiercache
+*.tsbuildinfo
+
+# ==============================================================================
+# Logs, Temp Files & Test Artifacts
+# ==============================================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.pid
+*.seed
+*.pid.lock
+
+coverage/
+.nyc_output/
+*.lcov
+lcov.info
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+.lighthouseci/
+
+# ==============================================================================
+# Docker Overrides, Self-Hosting Volumes & Local Databases (SQLite)
+# ==============================================================================
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+volumes/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal

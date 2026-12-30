@@ -1,0 +1,223 @@
+/* ============================================================================
+   Global stylesheet & design token system.
+   Browser baseline: Chrome 123+, Edge 123+, Firefox 121+, Safari 17.5+
+   (uses CSS `light-dark()`, `color-mix()`, and `:has()`).
+
+   SYNC INVARIANT:
+   If you change any of the 11 editable hex defaults below, keep them in sync
+   with `src/client/shared/ui/color-tokens.ts` (and canvas fallbacks in
+   `public/theme-boot.js`).
+   ============================================================================ */
+
+/* Scope Tailwind scanning to `src/` and explicitly include root `index.html`. */
+@import "tailwindcss" source("..");
+
+@source "../../index.html";
+
+/* Drive `dark:` utilities from the `.dark` class toggled on `<html>` (not OS-only). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   Design Tokens (23 CSS variables driven by 11 user-editable hexes)
+   * Runtime overrides written to `document.documentElement.style` automatically
+     recompute derived `color-mix()` tokens (`--surface-2`, `*-soft`).
+   ============================================================================ */
+:root {
+  color-scheme: light dark;
+
+  /* Neutrals (5 editable + 1 derived) */
+  --canvas: light-dark(#fafafa, #101010);
+  --surface: light-dark(#f2f2f2, #181818);
+  --surface-2: color-mix(in srgb, var(--surface) 97%, var(--ink));
+  --ink: light-dark(#101010, #fafafa);
+  --ink-muted: light-dark(#525252, #a3a3a3);
+  --border: light-dark(#e5e5e5, #262626);
+
+  /* Brand Accent (Amber default — Light #fa7814/#fafafa APCA Lc 54 | Dark #fa7814/#101010 7.0:1 AAA) */
+  --accent: light-dark(#fa7814, #fa7814);
+  --accent-ink: light-dark(#fafafa, #101010);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+
+  /* Semantic Status (4 editable + 4 auto-contrast ink + 4 derived soft) */
+  /* Success — Light 4.9:1 AA | Dark 11.5:1 AAA */
+  --success: light-dark(#0c7f27, #22e548);
+  --success-ink: light-dark(#fafafa, #101010);
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+
+  /* Warning — Light 5.4:1 AA | Dark 13.9:1 AAA */
+  --warning: light-dark(#9a5b00, #f5df2e);
+  --warning-ink: light-dark(#fafafa, #101010);
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+
+  /* Danger — Light 4.8:1 AA | Dark 5.6:1 AA */
+  --danger: light-dark(#d61f1f, #ff4242);
+  --danger-ink: light-dark(#fafafa, #101010);
+  --danger-soft: color-mix(in srgb, var(--danger) 12%, transparent);
+
+  /* Info — Light 5.2:1 AA | Dark 10.2:1 AAA */
+  --info: light-dark(#0070b8, #64c8ff);
+  --info-ink: light-dark(#fafafa, #101010);
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+
+  /* Structural (flat scrim avoids GPU-heavy backdrop-filter blur) */
+  --ring: var(--accent);
+  --scrim: light-dark(rgb(16 16 16 / 0.45), rgb(0 0 0 / 0.65));
+}
+
+/* Lock `light-dark()` resolution when the user overrides OS preference. */
+:root.light {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+/* Expose tokens as tree-shakeable Tailwind v4 utilities with opacity modifier support. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
+
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-info: var(--info);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+
+  --color-ring: var(--ring);
+  --color-scrim: var(--scrim);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    outline-color: var(--ring);
+  }
+
+  html,
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    accent-color: var(--accent);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 75%, transparent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  footer,
+  [data-toaster],
+  [data-print-hide] {
+    display: none;
+  }
+
+  :root,
+  :root.light,
+  :root.dark,
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    color-scheme: light;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+/* Minimal shell UI motion utilities (reduced-motion safe, zero idle overhead). */
+@keyframes enter-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@utility enter-panel {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-panel-in 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@utility header-proximity {
+  &.is-hidden {
+    pointer-events: none;
+  }
+
+  &.is-hidden .header-pill {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.is-expanded .header-pill,
+  &:has(:focus-visible) .header-pill {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &.is-hidden .header-pill {
+      transform: translateY(-130%) scale(0.84);
+      transition:
+        transform 160ms ease-in,
+        opacity 140ms ease-in;
+    }
+
+    &.is-expanded .header-pill,
+    &:has(:focus-visible) .header-pill {
+      transform: translateY(0) scale(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:not(.is-hidden):hover .header-pill {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@utility header-pill {
+  @media (prefers-reduced-motion: no-preference) {
+    transform-origin: top center;
+    transform: translateY(0) scale(0.84);
+    opacity: 1;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease;
+  }
+}

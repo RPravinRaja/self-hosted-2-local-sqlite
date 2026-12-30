@@ -1,0 +1,41 @@
+{
+  "biome.requireConfiguration": true,
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
+  },
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.associations": {
+    ".lycheeignore": "ignore",
+    "LICENSE": "plaintext"
+  },
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "css.validate": false,
+  "[svelte]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+  "[diff]": {
+    "editor.formatOnSave": false,
+    "files.trimTrailingWhitespace": false,
+    "files.trimFinalNewlines": false,
+    "files.insertFinalNewline": false
+  },
+  "search.exclude": {
+    "**/dist": true,
+    "**/volumes": true,
+    "**/.lighthouseci": true,
+    "**/playwright-report": true,
+    "**/test-results": true,
+    "**/bun.lock": true
+  }
+}

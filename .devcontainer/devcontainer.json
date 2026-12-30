@@ -1,0 +1,27 @@
+{
+  "name": "app-self-hosted-2-local-sqlite",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
+  "features": {
+    "ghcr.io/devcontainers-extra/features/bun:1": {},
+    "ghcr.io/guiyomh/features/just:0": {}
+  },
+  "postCreateCommand": "bun install --frozen-lockfile",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "biomejs.biome",
+        "svelte.svelte-vscode",
+        "bradlc.vscode-tailwindcss",
+        "vitest.explorer",
+        "ms-playwright.playwright",
+        "editorconfig.editorconfig",
+        "davidanson.vscode-markdownlint",
+        "streetsidesoftware.code-spell-checker",
+        "github.vscode-github-actions",
+        "tamasfe.even-better-toml",
+        "nefrob.vscode-just-syntax",
+        "qwtel.sqlite-viewer"
+      ]
+    }
+  }
+}

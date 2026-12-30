@@ -1,0 +1,11 @@
+title = "Gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allow lockfiles containing dependency integrity hashes"
+paths = [
+  '(^|/)bun\.lock$',
+  '(^|/)package-lock\.json$',
+]

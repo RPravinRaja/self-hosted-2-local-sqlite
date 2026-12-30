@@ -1,0 +1,3 @@
+# Ignore local development URLs and example placeholders during link checks
+^https?://(localhost|127\.0\.0\.1)(:\d+)?(/.*)?$
+^https?://example\.com(/.*)?$

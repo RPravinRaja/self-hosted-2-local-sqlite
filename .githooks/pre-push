@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+echo "[pre-push] Checking target branches..."
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "[pre-push] Blocked: Direct pushes or deletion on 'main' are disabled. Push to 'dev' or a feature branch and merge via Pull Request (or use --no-verify for initial setup)." >&2
+    exit 1
+  fi
+done
+echo "[pre-push] Target branch allowed."
+exit 0

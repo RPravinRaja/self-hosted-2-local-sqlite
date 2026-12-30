@@ -1,0 +1,5 @@
+# List full 40-character commit SHAs for bulk formatting or mechanical refactors
+# so they are excluded from `git blame` history.
+#
+# Enable locally with:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs

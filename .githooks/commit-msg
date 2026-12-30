@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+
+echo "[commit-msg] Validating commit message format (commitlint)..."
+bunx --no-install commitlint --edit "$1"
+echo "[commit-msg] Commit message OK."

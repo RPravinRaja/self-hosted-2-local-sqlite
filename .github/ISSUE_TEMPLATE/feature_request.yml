@@ -1,0 +1,11 @@
+name: Feature Request
+description: Propose a new feature or improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature summary
+      description: Describe the requested capability and why it is useful.
+    validations:
+      required: true
