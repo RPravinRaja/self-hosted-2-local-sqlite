@@ -862,7 +862,7 @@
                   type="button"
                   data-direct-action
                   aria-expanded={sidebarOpen}
-                  aria-label={sidebarOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                  aria-label={sidebarOpen ? 'Close navigation menu' : 'Menu, open navigation'}
                   title={sidebarOpen ? 'Close menu' : 'Open menu'}
                   onclick={() => {
                     sidebarOpen = !sidebarOpen;
@@ -875,7 +875,7 @@
                 <button
                   type="button"
                   data-direct-action
-                  aria-label="Open command palette ({searchShortcut})"
+                  aria-label="Search, open command palette ({searchShortcut})"
                   title="Search ({searchShortcut})"
                   onclick={() => {
                     shortcutsOpen = false;

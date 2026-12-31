@@ -61,7 +61,7 @@ test.describe('Shell primitives & accessibility', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
-    const menuBtn = page.getByRole('button', { name: /Open navigation menu/i });
+    const menuBtn = page.getByRole('button', { name: /Menu, open navigation/i });
     await menuBtn.click();
     await expect(page.getByRole('button', { name: 'Collapse sidebar' })).toBeFocused();
 

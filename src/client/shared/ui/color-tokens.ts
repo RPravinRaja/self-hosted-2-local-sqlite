@@ -60,14 +60,14 @@ export const COLOR_TOKENS: readonly ColorTokenDef[] = [
   { key: 'border', label: 'Border', group: 'neutral', light: '#e5e5e5', dark: '#262626' },
 
   // Brand Accent (Amber default; --accent-soft is auto-derived in app.css)
-  { key: 'accent', label: 'Accent', group: 'accent', light: '#fa7814', dark: '#fa7814' },
+  { key: 'accent', label: 'Accent', group: 'accent', light: '#9f4100', dark: '#fa7814' },
   { key: 'accent-ink', label: 'Accent Text', group: 'accent', light: '#fafafa', dark: '#101010' },
 
   // Semantic Status (4 editable; *-ink auto-calculated here, *-soft auto-derived in app.css)
-  { key: 'success', label: 'Success', group: 'semantic', light: '#0c7f27', dark: '#22e548' },
-  { key: 'warning', label: 'Warning', group: 'semantic', light: '#9a5b00', dark: '#f5df2e' },
-  { key: 'danger', label: 'Danger', group: 'semantic', light: '#d61f1f', dark: '#ff4242' },
-  { key: 'info', label: 'Info', group: 'semantic', light: '#0070b8', dark: '#64c8ff' },
+  { key: 'success', label: 'Success', group: 'semantic', light: '#096d22', dark: '#22e548' },
+  { key: 'warning', label: 'Warning', group: 'semantic', light: '#8a5000', dark: '#f5df2e' },
+  { key: 'danger', label: 'Danger', group: 'semantic', light: '#b51b1b', dark: '#ff4242' },
+  { key: 'info', label: 'Info', group: 'semantic', light: '#005fa3', dark: '#64c8ff' },
 ] as const;
 
 const TOKEN_MAP = new Map<ColorTokenKey, ColorTokenDef>(

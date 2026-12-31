@@ -82,6 +82,7 @@
     "iPadOS",
     "jsonc",
     "justfile",
+    "KHTML",
     "knip",
     "lhci",
     "lighthouseci",
@@ -155,6 +156,7 @@
     "webmanifest",
     "Wordmark",
     "workbox",
+    "yourdomain",
     "zstd"
   ]
 }

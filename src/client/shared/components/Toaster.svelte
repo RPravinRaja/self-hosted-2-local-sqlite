@@ -55,7 +55,7 @@
 
         <button
           type="button"
-          aria-label="Dismiss notification"
+          aria-label="Close notification"
           onclick={() => dismissToast(item.id)}
           class="rounded-lg px-2 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:-outline-offset-2"
         >

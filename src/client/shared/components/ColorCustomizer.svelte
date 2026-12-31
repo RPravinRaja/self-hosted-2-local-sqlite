@@ -51,7 +51,7 @@
     {
       id: 'amber',
       label: 'Amber',
-      light: { accent: '#fa7814', 'accent-ink': '#fafafa', canvas: '#fafafa', surface: '#f2f2f2' },
+      light: { accent: '#9f4100', 'accent-ink': '#fafafa', canvas: '#fafafa', surface: '#f2f2f2' },
       dark: { accent: '#fa7814', 'accent-ink': '#101010', canvas: '#101010', surface: '#181818' },
     },
     {

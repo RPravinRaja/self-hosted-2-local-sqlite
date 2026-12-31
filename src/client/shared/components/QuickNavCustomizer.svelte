@@ -150,7 +150,7 @@
         {@const canRemove = pinnedItems.length > 1}
 
         <div
-          class="flex items-center gap-1 rounded-full border border-accent/35 bg-accent-soft/70 py-1 pr-1.5 pl-2.5 text-xs font-medium text-accent"
+          class="flex items-center gap-1 rounded-full border border-accent/35 bg-accent-soft/70 py-0.5 pr-1 pl-3 text-xs font-medium text-accent"
         >
           <span class="max-w-32 truncate">{item.label}</span>
 
@@ -161,7 +161,7 @@
               onclick={() => handleMove(item.id, -1)}
               aria-label="Move {item.label} left"
               title="Move left"
-              class="rounded-full px-1 py-0.5 text-[11px] transition-colors hover:bg-surface disabled:opacity-35"
+              class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs transition-colors hover:bg-surface disabled:opacity-35"
             >
               ←
             </button>
@@ -172,7 +172,7 @@
               onclick={() => handleMove(item.id, 1)}
               aria-label="Move {item.label} right"
               title="Move right"
-              class="rounded-full px-1 py-0.5 text-[11px] transition-colors hover:bg-surface disabled:opacity-35"
+              class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs transition-colors hover:bg-surface disabled:opacity-35"
             >
               →
             </button>
@@ -183,7 +183,7 @@
               onclick={() => handleToggle(item.id)}
               aria-label="Remove {item.label} from top bar"
               title={canRemove ? 'Remove from top bar' : 'At least one shortcut is required'}
-              class="rounded-full px-1 py-0.5 text-[11px] transition-colors hover:bg-danger-soft hover:text-danger disabled:opacity-35"
+              class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs transition-colors hover:bg-danger-soft hover:text-danger disabled:opacity-35"
             >
               ×
             </button>

@@ -33,29 +33,29 @@
   --ink-muted: light-dark(#525252, #a3a3a3);
   --border: light-dark(#e5e5e5, #262626);
 
-  /* Brand Accent (Amber default — Light #fa7814/#fafafa APCA Lc 54 | Dark #fa7814/#101010 7.0:1 AAA) */
-  --accent: light-dark(#fa7814, #fa7814);
+  /* Brand Accent (Amber default — Light #9f4100/#fafafa 6.2:1 AA | Dark #fa7814/#101010 7.0:1 AAA) */
+  --accent: light-dark(#9f4100, #fa7814);
   --accent-ink: light-dark(#fafafa, #101010);
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
 
   /* Semantic Status (4 editable + 4 auto-contrast ink + 4 derived soft) */
-  /* Success — Light 4.9:1 AA | Dark 11.5:1 AAA */
-  --success: light-dark(#0c7f27, #22e548);
+  /* Success — Light 6.2:1 AA | Dark 11.2:1 AAA */
+  --success: light-dark(#096d22, #22e548);
   --success-ink: light-dark(#fafafa, #101010);
   --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
 
-  /* Warning — Light 5.4:1 AA | Dark 13.9:1 AAA */
-  --warning: light-dark(#9a5b00, #f5df2e);
+  /* Warning — Light 6.2:1 AA | Dark 14.0:1 AAA */
+  --warning: light-dark(#8a5000, #f5df2e);
   --warning-ink: light-dark(#fafafa, #101010);
   --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
 
-  /* Danger — Light 4.8:1 AA | Dark 5.6:1 AA */
-  --danger: light-dark(#d61f1f, #ff4242);
+  /* Danger — Light 6.4:1 AA | Dark 5.5:1 AA */
+  --danger: light-dark(#b51b1b, #ff4242);
   --danger-ink: light-dark(#fafafa, #101010);
   --danger-soft: color-mix(in srgb, var(--danger) 12%, transparent);
 
-  /* Info — Light 5.2:1 AA | Dark 10.2:1 AAA */
-  --info: light-dark(#0070b8, #64c8ff);
+  /* Info — Light 6.4:1 AA | Dark 10.2:1 AAA */
+  --info: light-dark(#005fa3, #64c8ff);
   --info-ink: light-dark(#fafafa, #101010);
   --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
 
