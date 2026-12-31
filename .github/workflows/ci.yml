@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
 
       - name: Run cSpell
-        uses: streetsidesoftware/cspell-action@v9
+        uses: streetsidesoftware/cspell-action@v10
         with:
           config: .cspell.json
           incremental_files_only: false
@@ -257,7 +257,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Download dist from verify
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: dist-build
           path: dist/
