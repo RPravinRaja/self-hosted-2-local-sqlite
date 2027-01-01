@@ -175,11 +175,11 @@
     {/if}
 
     {#each visibleItems as item (item.id)}
-      {@const pillClass = `shrink-0 whitespace-nowrap rounded-full font-medium transition-colors focus-visible:-outline-offset-2 ${pillSizeClass} ${
+      {const pillClass = $derived(`shrink-0 whitespace-nowrap rounded-full font-medium transition-colors focus-visible:-outline-offset-2 ${pillSizeClass} ${
         item.active
           ? 'bg-accent-soft text-accent ring-1 ring-inset ring-accent/30'
           : 'text-ink-muted hover:bg-canvas hover:text-ink'
-      }`}
+      }`)}
 
       {#if item.href}
         <a

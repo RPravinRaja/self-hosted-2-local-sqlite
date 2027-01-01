@@ -436,8 +436,8 @@
 </script>
 
 {#snippet tokenCard(token: (typeof COLOR_TOKENS)[number])}
-  {@const currentHex = effective[token.key]}
-  {@const isCustom = Object.hasOwn(activeOverrides, token.key)}
+  {const currentHex = $derived(effective[token.key])}
+  {const isCustom = $derived(Object.hasOwn(activeOverrides, token.key))}
 
   <div
     class="flex items-center justify-between gap-2 rounded-lg border border-border bg-canvas px-2.5 py-2 sm:px-3"
@@ -563,7 +563,7 @@
         <span class="shrink-0 whitespace-nowrap text-xs text-ink-muted">Presets:</span>
 
         {#each visiblePalettes as palette (palette.id)}
-          {@const isSelected = activePaletteId === palette.id}
+          {const isSelected = $derived(activePaletteId === palette.id)}
           <button
             type="button"
             aria-pressed={isSelected}
@@ -670,7 +670,7 @@
       {#if showAdvanced}
         <div class="mt-3 space-y-4">
           {#each COLOR_TOKEN_GROUPS as group (group.id)}
-            {@const groupTokens = advancedTokens.filter((token) => token.group === group.id)}
+            {const groupTokens = $derived(advancedTokens.filter((token) => token.group === group.id))}
 
             {#if groupTokens.length > 0}
               <div class="space-y-2">
@@ -692,7 +692,7 @@
   {:else}
     <div class="space-y-4">
       {#each COLOR_TOKEN_GROUPS as group (group.id)}
-        {@const groupTokens = visibleTokens.filter((token) => token.group === group.id)}
+        {const groupTokens = $derived(visibleTokens.filter((token) => token.group === group.id))}
 
         {#if groupTokens.length > 0}
           <div class="space-y-2">

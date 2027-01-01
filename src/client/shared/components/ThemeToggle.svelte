@@ -48,7 +48,7 @@
     class="inline-flex items-center rounded-full border border-border bg-surface p-0.5 text-xs font-medium"
   >
     {#each OPTIONS as option (option.value)}
-      {@const active = mode === option.value}
+      {const active = $derived(mode === option.value)}
       <button
         type="button"
         title={option.label}

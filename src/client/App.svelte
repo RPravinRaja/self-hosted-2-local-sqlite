@@ -846,9 +846,7 @@
 
         <div
           bind:this={proximityEl}
-          class="header-proximity pointer-events-auto max-w-full px-2 pt-3 pb-2 sm:px-6 sm:pb-4"
-          class:is-expanded={headerExpanded || quickNavExpanded}
-          class:is-hidden={headerHidden}
+          class={['header-proximity pointer-events-auto max-w-full px-2 pt-3 pb-2 sm:px-6 sm:pb-4', { 'is-expanded': headerExpanded || quickNavExpanded, 'is-hidden': headerHidden }]}
         >
           <div
             bind:this={pillEl}

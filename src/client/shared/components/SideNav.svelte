@@ -614,8 +614,9 @@
             {#if settingsSubmenuOpen}
               <ul class="mt-1 ml-4 space-y-0.5 border-l border-border pl-2.5">
                 {#each SETTINGS_SUBMENU as sub (sub.id)}
-                  {@const isSubActive =
-                    activeRoute === 'settings' && activeSettingsSection === sub.id}
+                  {const isSubActive = $derived(
+                    activeRoute === 'settings' && activeSettingsSection === sub.id,
+                  )}
                   <li class="min-w-0">
                     <a
                       href={settingsSectionHref(sub.id)}
@@ -662,7 +663,7 @@
             {#if moreSubmenuOpen}
               <ul class="mt-1 ml-4 space-y-0.5 border-l border-border pl-2.5">
                 {#each MORE_SUBMENU as item (item.id)}
-                  {@const isCurrent = activeRoute === item.id}
+                  {const isCurrent = $derived(activeRoute === item.id)}
                   <li class="min-w-0">
                     <a
                       href={item.href}
@@ -709,7 +710,7 @@
             <nav aria-label="Resources and legal">
               <ul class="mt-1 ml-4 space-y-0.5 border-l border-border pl-2.5">
                 {#each LEGAL_MENU as item (item.id)}
-                  {@const isCurrent = activeRoute === item.id}
+                  {const isCurrent = $derived(activeRoute === item.id)}
                   <li class="min-w-0">
                     <a
                       href={item.href}
