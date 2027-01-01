@@ -145,9 +145,9 @@
 
     <div class="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-canvas p-2.5">
       {#each pinnedItems as item, index (item.id)}
-        {@const canMoveLeft = index > 0}
-        {@const canMoveRight = index < pinnedItems.length - 1}
-        {@const canRemove = pinnedItems.length > 1}
+        {const canMoveLeft = $derived(index > 0)}
+        {const canMoveRight = $derived(index < pinnedItems.length - 1)}
+        {const canRemove = $derived(pinnedItems.length > 1)}
 
         <div
           class="flex items-center gap-1 rounded-full border border-accent/35 bg-accent-soft/70 py-0.5 pr-1 pl-3 text-xs font-medium text-accent"
@@ -196,7 +196,7 @@
   <!-- Available Shortcuts by Group -->
   <div class="space-y-3 border-t border-border pt-3">
     {#each QUICK_NAV_GROUPS as group (group.id)}
-      {@const groupItems = QUICK_NAV_CATALOG.filter((item) => item.group === group.id)}
+      {const groupItems = $derived(QUICK_NAV_CATALOG.filter((item) => item.group === group.id))}
 
       <div class="space-y-2">
         <h3 class="text-xs font-semibold uppercase tracking-wide text-ink-muted">
@@ -205,8 +205,8 @@
 
         <div class="flex flex-wrap gap-1.5">
           {#each groupItems as item (item.id)}
-            {@const isPinned = pinnedSet.has(item.id)}
-            {@const isLockedLast = isPinned && pinnedItems.length === 1}
+            {const isPinned = $derived(pinnedSet.has(item.id))}
+            {const isLockedLast = $derived(isPinned && pinnedItems.length === 1)}
 
             <button
               type="button"

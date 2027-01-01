@@ -366,7 +366,7 @@
         class="space-y-0.5"
       >
         {#each filtered as cmd, index (cmd.id)}
-          {@const active = index === selectedIndex}
+          {const active = $derived(index === selectedIndex)}
           <button
             id="{uid}-opt-{cmd.id}"
             type="button"
