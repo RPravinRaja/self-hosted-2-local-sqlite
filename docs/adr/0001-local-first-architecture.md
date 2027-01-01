@@ -1,7 +1,7 @@
 # 0001: Local-First Self-Hosted OPFS SQLite WASM Architecture
 
 - **Status:** Accepted
-- **Date:** 2026-12-29
+- **Date:** 2027-01-01
 
 ## Context
 

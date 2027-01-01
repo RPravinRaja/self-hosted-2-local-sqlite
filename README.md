@@ -57,4 +57,4 @@ Upgrade to `self-hosted/3-backend-server` to add a stateless backend API server 
 
 ## License
 
-[MIT](LICENSE) © 2026 Pravin Raja R
+[MIT](LICENSE) © 2027 Pravin Raja R
